@@ -1,0 +1,52 @@
+START
+
+DISPLAY "Sistem converter mata uang berbased IDR"
+
+CREATE currencyRates:
+    IDR: 1,     
+    USD: 16740, 
+    EUR: 18100, 
+    JPY: 107,  
+    SGD: 12880, 
+
+SET repeat = true
+
+WHILE repeat = true DO
+    DISPLAY "Mata uang tidak ada di sini"
+    FOR each currency IN currencyRates
+        DISPLAY currency
+    END FOR
+
+    INPUT amount
+
+    IF amount <= 0 THEN
+        DISPLAY "Jumlah uang harus lebih dari 0"
+        CONTINUE to next loop
+    END IF
+
+    INPUT mataUangAsal
+    INPUT mataUangTujuan
+
+    IF mataUangAsal OR mataUangAsal NOT IN currencyRates THEN
+        DISPLAY "Mata uang tidak terdukung!"
+    ELSE
+        CALCULATE usdValue = amount × currencyRates[mataUangAsal]
+        CALCULATE result = usdValue ÷ currencyRates[mataUangTujuan]
+        DISPLAY conversion result
+    END IF
+
+    INPUT choice (y/n)
+
+    IF choice = "y" THEN
+        repeat = true
+    ELSE IF choice = "n" THEN
+        repeat = false
+        DISPLAY "Baik"
+    ELSE
+        DISPLAY "Mata uang yang anda masukan tidak dapat dikenali"
+        repeat = false
+    END IF
+
+END WHILE
+
+END
